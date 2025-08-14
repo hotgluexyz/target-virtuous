@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from target_hotglue.client import HotglueSink
 from datetime import datetime
+
+from target_hotglue.client import HotglueSink
 
 
 class VirtuousSink(HotglueSink):

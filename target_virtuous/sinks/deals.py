@@ -1,5 +1,6 @@
-from target_virtuous.client import VirtuousSink
 from hotglue_models_crm.crm import Deal
+
+from target_virtuous.client import VirtuousSink
 
 
 class DealSink(VirtuousSink):

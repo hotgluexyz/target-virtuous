@@ -1,6 +1,7 @@
-from target_virtuous.client import VirtuousSink
 from hotglue_models_crm.crm import Contact
 from pendulum import parse
+
+from target_virtuous.client import VirtuousSink
 
 
 class ContactSink(VirtuousSink):

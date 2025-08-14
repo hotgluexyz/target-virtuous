@@ -5,9 +5,9 @@ from __future__ import annotations
 from singer_sdk import typing as th
 from target_hotglue.target import TargetHotglue
 
-from target_virtuous.sinks.fallback import FallbackSink
 from target_virtuous.sinks.contacts import ContactSink
 from target_virtuous.sinks.deals import DealSink
+from target_virtuous.sinks.fallback import FallbackSink
 
 
 class TargetVirtuous(TargetHotglue):
