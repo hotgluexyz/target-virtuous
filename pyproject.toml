@@ -1,0 +1,49 @@
+[tool.poetry]
+name = "target-virtuous"
+version = "0.0.1"
+description = "`target-virtuous` is a Singer target for Virtuous, built with the Meltano Singer SDK."
+readme = "README.md"
+authors = ["Hotglue <firstname.lastname@example.com>"]
+keywords = [
+    "ELT",
+    "Virtuous",
+]
+license = "Apache-2.0"
+
+[tool.poetry.dependencies]
+python = "<3.12,>=3.7.1"
+target-hotglue = { git = "https://gitlab.com/hotglue/target-hotglue-sdk.git", branch = "hgi-7922" }
+requests = "^2.31.0"
+hotglue-models-crm = { git = "https://gitlab.com/hotglue/hotglue-models-crm.git", branch = "hgi-7922" }
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.0"
+
+[tool.poetry.extras]
+s3 = ["fs-s3fs"]
+
+[tool.ruff]
+ignore = [
+    "ANN101",  # missing-type-self
+    "ANN102",  # missing-type-cls
+]
+select = ["ALL"]
+src = ["target_virtuous"]
+target-version = "py37"
+
+[tool.ruff.flake8-annotations]
+allow-star-arg-any = true
+
+[tool.ruff.isort]
+known-first-party = ["target_virtuous"]
+
+[tool.ruff.pydocstyle]
+convention = "google"
+
+[build-system]
+requires = ["poetry-core>=1.0.8"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+# CLI declaration
+target-virtuous = 'target_virtuous.target:TargetVirtuous.cli'
