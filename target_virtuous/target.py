@@ -9,6 +9,7 @@ from target_virtuous.sinks.fallback import FallbackSink
 from target_virtuous.sinks.contacts import ContactSink
 from target_virtuous.sinks.deals import DealSink
 
+
 class TargetVirtuous(TargetHotglue):
     """Sample target for Virtuous."""
 

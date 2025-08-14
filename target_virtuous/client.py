@@ -14,9 +14,7 @@ class VirtuousSink(HotglueSink):
     @property
     def http_headers(self) -> dict:
         """Return the http headers needed."""
-        headers = {
-            "Authorization": f"Bearer {self.config.get('api_key')}"
-        }
+        headers = {"Authorization": f"Bearer {self.config.get('api_key')}"}
         return headers
 
     def upsert_record(self, record: dict, context: dict):
@@ -30,14 +28,12 @@ class VirtuousSink(HotglueSink):
             endpoint = f"{self.endpoint}/{id}"
             action = "updated"
             state_updates = {"is_updated": True}
-        
-        response = self.request_api(
-            http_method, endpoint=endpoint, request_data=record
-        )
+
+        response = self.request_api(http_method, endpoint=endpoint, request_data=record)
         id = response.json().get("id")
         self.logger.info(f"{self.name} {action} with id: {id}")
         return id, True, state_updates
-    
+
     def clean_convert(self, input):
         """Cleans all None values from a list or dict."""
         if isinstance(input, list):
@@ -55,17 +51,13 @@ class VirtuousSink(HotglueSink):
             return input.isoformat()
         elif input is not None:
             return input
-    
+
     def get_contact_by_email(self, email: dict) -> dict:
         """Get existing contact"""
         contact = None
-        
+
         try:
-            contact = self.request_api(
-                "GET",
-                f"/Contact/Find",
-                params={"email": email}
-            )
+            contact = self.request_api("GET", f"/Contact/Find", params={"email": email})
             contact = contact.json()
         except:
             self.logger.warning(f"Couldn't find contact by email '{email}'")

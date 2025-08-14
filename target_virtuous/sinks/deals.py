@@ -11,7 +11,6 @@ class DealSink(VirtuousSink):
     endpoint = "/Gift"
 
     relation_fields = [{"field": "contact_id", "objectName": "Contacts"}]
-    
 
     def preprocess_record(self, record: dict, context: dict) -> None:
         """Process the record.
