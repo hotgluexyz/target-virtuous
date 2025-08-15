@@ -8,7 +8,7 @@ class FallbackSink(VirtuousSink):
 
     @property
     def endpoint(self) -> str:
-        return self.stream_name
+        return f"/{self.stream_name}"
 
     @property
     def name(self) -> str:
